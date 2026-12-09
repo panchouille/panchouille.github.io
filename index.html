@@ -114,6 +114,72 @@
 
   .toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translate(-50%,8px);background:var(--panel);border:1px solid var(--accent-dim);color:var(--text);padding:10px 16px;border-radius:var(--radius);font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,0.5);z-index:100;opacity:0;transition:all .25s;pointer-events:none;max-width:90vw;text-align:center;}
   .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ===== Liste des tireurs ===== */
+  body.locked{overflow:hidden;}
+  .row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--danger-dim);border-radius:8px;padding:10px 10px 10px 12px;margin-bottom:8px;color:var(--text);}
+  .row:active{background:var(--panel-alt);}
+  .row.st-draft{border-left-color:#d8d4c8;}
+  .row.st-pending{border-left-color:var(--accent);}
+  .row.st-sent{border-left-color:var(--success);}
+  .row-main{flex:1;min-width:0;}
+  .row-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .row-head b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;}
+  .row-state{font-size:12px;color:var(--text-dim);margin-top:5px;}
+  .st-draft .row-state{color:var(--text);}
+  .st-pending .row-state{color:var(--accent);}
+  .st-sent .row-state{color:var(--success);}
+  .row-score{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;}
+  .row-score b{font-size:26px;color:var(--accent);}
+  .row-score b.dim{color:var(--text-dim);}
+  .row-score small{color:var(--text-dim);font-size:13px;}
+  .chev{color:var(--text-dim);font-size:26px;line-height:1;}
+  .dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;}
+  .dots i{display:block;width:10px;height:10px;border-radius:50%;background:#ece9e1;}
+  .dots i.h, #sh-dots i.h{background:#6aa84f;border-color:#6aa84f;}
+  .dots i.m, #sh-dots i.m{background:#c1443d;border-color:#c1443d;}
+  .tag-rs{font-size:10px;letter-spacing:0.06em;padding:2px 6px;border-radius:4px;background:rgba(232,163,61,0.15);color:var(--accent);border:1px solid var(--accent-dim);white-space:nowrap;}
+
+  /* ===== Écran d'un tireur (sans défilement) ===== */
+  #ov-shoot{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;gap:8px;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;
+    padding:calc(8px + var(--safe-t)) 14px calc(10px + var(--safe-b));}
+  #ov-shoot.hidden{display:none;}
+  .sh-top{display:flex;align-items:center;gap:10px;}
+  .sh-stage{flex:1;min-width:0;text-align:right;font-size:12px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .sh-who{display:flex;align-items:center;gap:8px;min-width:0;}
+  .sh-who b{font-family:'Oswald',sans-serif;font-weight:500;font-size:26px;text-transform:uppercase;letter-spacing:0.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  #sh-dots{--dot:40px;flex:1 1 0;min-height:56px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;}
+  #sh-dots i{display:block;width:var(--dot);height:var(--dot);border-radius:50%;background:#f3f1ea;border:2px solid #f3f1ea;transition:background .12s;}
+  #sh-dots i.next{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--accent);}
+  .sh-count{text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--text-dim);}
+  .c-h{color:#7dbb62;} .c-m{color:#e06a62;}
+  .sh-play{display:flex;flex-direction:column;gap:8px;flex:0 0 auto;}
+  .hit{height:clamp(80px,17vh,150px);border:none;border-radius:10px;background:#5e9a48;color:#fff;font-family:'Oswald',sans-serif;font-size:46px;letter-spacing:0.12em;}
+  .hit:active:not(:disabled){filter:brightness(1.2);transform:scale(0.99);}
+  .sh-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .miss{height:50px;border:none;border-radius:8px;background:var(--danger);color:#fff;font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:0.1em;}
+  .miss:active:not(:disabled){filter:brightness(1.2);}
+  .undo{height:50px;border-radius:8px;background:var(--panel-alt);border:1px solid var(--border);color:var(--text);font-size:14px;}
+  #ov-shoot button:disabled{opacity:0.35;}
+  .sh-extra{display:flex;gap:10px;align-items:flex-end;}
+  .sh-extra > div{flex:1;min-width:0;}
+  .sh-extra label{margin-bottom:3px;}
+  #sh-time{text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;padding:8px 4px;height:42px;}
+  .stepper.sm button{width:38px;font-size:20px;height:42px;}
+  .stepper .val{flex:1;display:flex;align-items:center;justify-content:center;background:var(--panel-alt);border:1px solid var(--border);border-left:none;border-right:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:600;height:42px;}
+  .sh-extra .net b{font-size:26px;line-height:42px;}
+  .validate{padding:10px 16px;}
+  .validate small{display:block;font-size:12px;font-weight:400;opacity:0.8;}
+  .validate small:empty{display:none;}
+  .sh-view{display:flex;flex-direction:column;gap:10px;flex:0 0 auto;}
+  .sh-view .btn + .btn{margin-top:0;}
+  body.locked .toast{bottom:auto;top:calc(64px + var(--safe-t));}
+  .sh-extra label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sh-summary{display:flex;justify-content:space-around;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;}
+  .sh-summary span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);}
+  .sh-summary b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;}
+  .sh-summary b.acc{color:var(--accent);}
+  .sh-summary small{font-size:14px;color:var(--text-dim);}
 </style>
 </head>
 <body>
@@ -163,6 +229,36 @@
 
 <div class="sendbar hidden" id="sendbar">
   <button class="btn btn-primary" id="btn-send">Envoyer au PC <span class="badge" id="pending-badge">0</span></button>
+</div>
+
+<!-- Écran d'un tireur -->
+<div class="hidden" id="ov-shoot">
+  <div class="sh-top">
+    <button class="icon-btn" id="sh-back">‹ Retour</button>
+    <div class="sh-stage" id="sh-stage"></div>
+  </div>
+  <div class="sh-who"><b id="sh-name"></b><span id="sh-cat"></span><span class="tag-rs hidden" id="sh-rs-tag"></span></div>
+  <div id="sh-dots"></div>
+  <div class="sh-count" id="sh-count"></div>
+  <div class="sh-play" id="sh-play">
+    <button class="hit" id="sh-hit">HIT</button>
+    <div class="sh-row2">
+      <button class="miss" id="sh-miss">MISS</button>
+      <button class="undo" id="sh-undo">↶ Annuler le dernier tir</button>
+    </div>
+    <div class="sh-extra">
+      <div id="sh-time-wrap"><label for="sh-time" id="sh-time-label">Temps (s)</label><input id="sh-time" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label>Cartons</label><div class="stepper sm"><button id="sh-c-minus" aria-label="Moins un carton">−</button><span class="val" id="sh-cards">0</span><button id="sh-c-plus" aria-label="Plus un carton">+</button></div></div>
+      <div class="net"><span>Score net</span><b id="sh-net">0</b></div>
+    </div>
+    <button class="btn btn-primary validate" id="sh-validate">Validation du score<small id="sh-validate-sub"></small></button>
+  </div>
+  <div class="sh-view hidden" id="sh-view">
+    <div class="sh-summary" id="sh-summary"></div>
+    <div class="hint" id="sh-reshoot-note" style="text-align:center;"></div>
+    <button class="btn btn-primary" id="sh-reshoot">Reshoot</button>
+    <button class="btn" id="sh-view-back">Retour au groupe</button>
+  </div>
 </div>
 
 <!-- Scanner la configuration -->
@@ -408,6 +504,12 @@ function load(){
     if(raw){ const d = JSON.parse(raw); if(d && typeof d === 'object') S = Object.assign(S, d); }
   }catch(e){ console.error(e); }
   if(!S.entries || typeof S.entries !== 'object') S.entries = {};
+  // Entrées d'une version précédente (sans détail des tirs) : un score saisi est considéré comme validé.
+  Object.values(S.entries).forEach(bs=> Object.values(bs || {}).forEach(e=>{
+    if(e.v === undefined) e.v = e.h !== '';
+    if(typeof e.sh !== 'string') e.sh = '';
+    if(e.d === undefined) e.d = null;
+  }));
   if(!S.dev) S.dev = uid();
 }
 let saveWarned = false;
@@ -425,14 +527,19 @@ function toast(msg){
 }
 
 /* ---------- Données de la compétition ---------- */
+// Une entrée par tireur et par stage :
+//   sh : séquence des tirs ('H' = hit, 'M' = miss, dans l'ordre de la séquence ; les tirs non effectués sont absents)
+//   h, c, t : hits (= nombre de 'H'), cartons, temps ; v : score validé (figé) ; rs : 1 si le reshoot a été utilisé
+//   d : tir en cours non validé {sh, c, t, r (1 = reshoot)} ; u : dernière validation (ms) ; s : valeur de u au dernier envoi confirmé
 function stage(){ return S.setup && S.setup.st.find(s=>s.id === S.stageId) || null; }
 function entry(sid, pid){ return (S.entries[sid] && S.entries[sid][pid]) || null; }
 function ensureEntry(sid, pid){
   const byStage = S.entries[sid] = S.entries[sid] || {};
-  return byStage[pid] = byStage[pid] || { h: '', c: '', t: '', u: 0, s: 0 };
+  return byStage[pid] = byStage[pid] || { h: '', c: '', t: '', sh: '', v: false, rs: 0, d: null, u: 0, s: 0 };
 }
-function isEntered(e){ return !!e && e.h !== ''; }
+function isEntered(e){ return !!e && !!e.v; }
 function isPending(e){ return isEntered(e) && e.u > (e.s || 0); }
+function countH(sh){ return (String(sh || '').match(/H/g) || []).length; }
 
 function netScore(h, c){
   let hits = parseInt(h, 10); if(isNaN(hits)) hits = 0;
@@ -465,7 +572,14 @@ function countAll(){
   return { entered, pending };
 }
 
-/* ---------- Affichage ---------- */
+// Cercles de la séquence : vert = hit, rouge = miss, blanc = tir non effectué.
+function dotsHtml(sh, max){
+  let out = '';
+  for(let i = 0; i < max; i++){ const c = sh[i]; out += `<i class="${c === 'H' ? 'h' : c === 'M' ? 'm' : ''}"></i>`; }
+  return out;
+}
+
+/* ---------- Affichage : stage / groupe ---------- */
 function render(){
   const ready = !!S.setup;
   $('v-welcome').classList.toggle('hidden', ready);
@@ -495,10 +609,9 @@ function renderStage(){
     list.innerHTML = '<div class="empty">Choisissez votre stage ci-dessus.</div>';
     return;
   }
-  $('stage-meta').textContent = `${st.max} pts max · ${st.maxTime != null ? fmtNum(st.maxTime) + ' s max · ' : ''}${st.chrono ? 'chronométré' : 'non chronométré'} — ${penText()}`;
+  $('stage-meta').textContent = `${st.max} tirs · ${st.maxTime != null ? fmtNum(st.maxTime) + ' s max · ' : ''}${st.chrono ? 'chronométré' : 'non chronométré'} — ${penText()}`;
   const bs = buckets();
   if(!bs.some(b=>b.key === S.group)){
-    // Premier groupe pas encore complet sur ce stage, sinon le premier.
     const firstOpen = bs.find(b=> b.members.some(p=> !isEntered(entry(st.id, p.id))));
     S.group = (firstOpen || bs[0] || {}).key || null;
   }
@@ -509,48 +622,34 @@ function renderStage(){
     return `<button class="${cls}" data-g="${esc(b.key)}">${esc(b.label)}<small>${done}/${b.members.length}</small></button>`;
   }).join('');
   const b = bs.find(x=>x.key === S.group);
-  list.innerHTML = b ? b.members.map(p=> shooterCard(st, p)).join('') : '<div class="empty">Aucun participant.</div>';
+  list.innerHTML = b ? b.members.map(p=> shooterRow(st, p)).join('') +
+    '<div class="hint" style="text-align:center;margin-top:6px;">Touchez un tireur pour saisir ses tirs.</div>' : '<div class="empty">Aucun participant.</div>';
   const active = chipsEl.querySelector('.chip.active');
   if(active && active.scrollIntoView) active.scrollIntoView({block: 'nearest', inline: 'center'});
 }
 
-function stateOf(e){ return !isEntered(e) ? 'todo' : isPending(e) ? 'pending' : 'sent'; }
-const STATE_TXT = { todo: 'À saisir', pending: 'À envoyer', sent: 'Envoyé ✓' };
+function stateOf(e){ return isEntered(e) ? (isPending(e) ? 'pending' : 'sent') : (e && e.d ? 'draft' : 'todo'); }
+const STATE_TXT = { todo: 'À tirer', draft: 'En cours', pending: 'À envoyer', sent: 'Envoyé ✓' };
 
-function shooterCard(st, p){
-  const e = entry(st.id, p.id) || { h: '', c: '', t: '' };
+function catPill(cat){ return CATS.includes(cat) ? `<span class="cat-pill cat-${cat}">${cat}</span>` : '<span class="cat-pill">NM</span>'; }
+
+function shooterRow(st, p){
+  const e = entry(st.id, p.id);
   const s = stateOf(e);
-  const cat = CATS.includes(p.cat) ? `<span class="cat-pill cat-${p.cat}">${p.cat}</span>` : '<span class="cat-pill">NM</span>';
-  return `<div class="shooter st-${s}" data-pid="${esc(p.id)}">
-    <div class="sh-head"><b>${esc(p.pseudo)}</b>${cat}<span class="sh-state">${STATE_TXT[s]}</span></div>
-    <div class="sh-fields">
-      <div><label>Hits / ${st.max}</label>
-        <div class="stepper"><button data-a="h-" aria-label="Moins un hit">−</button><input type="text" inputmode="numeric" pattern="[0-9]*" data-f="h" value="${esc(e.h)}" placeholder="—" autocomplete="off"><button data-a="h+" aria-label="Plus un hit">+</button></div></div>
-      <div><label>Cartons jaunes</label>
-        <div class="stepper"><button data-a="c-" aria-label="Moins un carton">−</button><input type="text" inputmode="numeric" pattern="[0-9]*" data-f="c" value="${esc(e.c)}" placeholder="0" autocomplete="off"><button data-a="c+" aria-label="Plus un carton">+</button></div></div>
-      ${st.chrono ? `<div><label>Temps (s)${st.maxTime != null ? ' · max ' + fmtNum(st.maxTime) : ''}</label>
-        <input class="time-input" type="text" inputmode="decimal" data-f="t" value="${esc(e.t === '' ? '' : String(e.t).replace('.', ','))}" placeholder="${st.maxTime != null ? 'vide = max' : 'sec.'}" autocomplete="off"></div>` : '<div></div>'}
-      <div class="net"><span>Score net</span><b data-net>${isEntered(e) ? netScore(e.h, e.c) : '—'}</b></div>
+  const done = isEntered(e);
+  const sh = done ? e.sh : (e && e.d ? e.d.sh : '');
+  const reshootLive = done && e.d && e.d.r;
+  const score = done ? `<b>${netScore(e.h, e.c)}</b><small>/${st.max}</small>` : '<b class="dim">—</b>';
+  const extra = done ? [st.chrono ? (e.t === '' ? 'temps max' : fmtNum(e.t) + ' s') : '', parseInt(e.c, 10) ? `${e.c} carton(s)` : ''].filter(Boolean).join(' · ') : '';
+  return `<button class="row st-${s}" data-pid="${esc(p.id)}">
+    <div class="row-main">
+      <div class="row-head"><b>${esc(p.pseudo)}</b>${catPill(p.cat)}${e && e.rs ? '<span class="tag-rs">RESHOOT</span>' : ''}${reshootLive ? '<span class="tag-rs">RESHOOT EN COURS</span>' : ''}</div>
+      <div class="dots">${dotsHtml(sh, st.max)}</div>
+      <div class="row-state">${STATE_TXT[s]}${extra ? ' · ' + extra : ''}</div>
     </div>
-  </div>`;
-}
-
-// Met à jour une seule carte (sans tout redessiner, pour ne pas perdre le champ en cours de saisie).
-function refreshCard(card, st, pid){
-  const e = entry(st.id, pid);
-  const s = stateOf(e);
-  card.className = `shooter st-${s}`;
-  card.querySelector('.sh-state').textContent = STATE_TXT[s];
-  card.querySelector('[data-net]').textContent = isEntered(e) ? netScore(e.h, e.c) : '—';
-  const bs = buckets(), b = bs.find(x=>x.key === S.group);
-  const chip = document.querySelector(`.chip[data-g="${CSS.escape(S.group)}"]`);
-  if(b && chip){
-    const done = b.members.filter(p=> isEntered(entry(st.id, p.id))).length;
-    chip.querySelector('small').textContent = `${done}/${b.members.length}`;
-    chip.classList.toggle('done', done === b.members.length);
-    chip.classList.toggle('pend', b.members.some(p=> isPending(entry(st.id, p.id))));
-  }
-  renderPending();
+    <div class="row-score">${score}</div>
+    <span class="chev">›</span>
+  </button>`;
 }
 
 function renderPending(){
@@ -559,14 +658,6 @@ function renderPending(){
   $('btn-send').classList.toggle('btn-primary', pending > 0);
 }
 
-/* ---------- Saisie ---------- */
-function clampInt(v, max){
-  let n = parseInt(String(v).replace(/[^0-9]/g, ''), 10);
-  if(isNaN(n)) return '';
-  if(n < 0) n = 0;
-  if(max != null && n > max){ n = max; toast(`Maximum : ${max}.`); }
-  return String(n);
-}
 function parseTime(v, max){
   const raw = String(v).trim().replace(',', '.');
   if(raw === '') return '';
@@ -576,56 +667,156 @@ function parseTime(v, max){
   return String(Math.round(n * 100) / 100);
 }
 
-function commit(pid, field, value){
-  const st = stage(); if(!st) return;
-  const e = ensureEntry(st.id, pid);
-  if(e[field] === value) return;
-  e[field] = value;
-  if(field !== 'h' && e.h === '' && value !== '') e.h = '0';  // un carton ou un temps sans hits : hits = 0
-  e.u = Date.now();
-  save();
-}
-
 $('shooters').addEventListener('click', ev=>{
-  const btn = ev.target.closest('button[data-a]'); if(!btn) return;
-  const card = btn.closest('.shooter'), pid = card.dataset.pid, st = stage(); if(!st) return;
-  const [f, dir] = [btn.dataset.a[0], btn.dataset.a[1]];
-  const inp = card.querySelector(`input[data-f="${f}"]`);
-  const cur = parseInt(inp.value, 10);
-  let n = isNaN(cur) ? (dir === '+' ? 1 : 0) : (dir === '+' ? cur + 1 : Math.max(0, cur - 1));
-  if(f === 'h' && n > st.max){ n = st.max; toast(`Maximum : ${st.max} hits.`); }
-  inp.value = String(n);
-  commit(pid, f, String(n));
-  if(f === 'c' || f === 'h'){ const hi = card.querySelector('input[data-f="h"]'); if(hi.value === '') hi.value = entry(st.id, pid).h; }
-  refreshCard(card, st, pid);
+  const row = ev.target.closest('.row[data-pid]');
+  if(row) openShooter(row.dataset.pid);
 });
-$('shooters').addEventListener('input', ev=>{
-  const inp = ev.target.closest('input[data-f]'); if(!inp) return;
-  const card = inp.closest('.shooter'), pid = card.dataset.pid, st = stage(); if(!st) return;
-  const f = inp.dataset.f;
-  if(f === 't') return; // le temps est validé à la sortie du champ
-  const v = clampInt(inp.value, f === 'h' ? st.max : null);
-  if(inp.value !== v) inp.value = v;
-  commit(pid, f, v);
-  if(f === 'c' && v !== ''){ const hi = card.querySelector('input[data-f="h"]'); if(hi.value === '') hi.value = entry(st.id, pid).h; }
-  refreshCard(card, st, pid);
-});
-$('shooters').addEventListener('change', ev=>{
-  const inp = ev.target.closest('input[data-f="t"]'); if(!inp) return;
-  const card = inp.closest('.shooter'), pid = card.dataset.pid, st = stage(); if(!st) return;
-  const v = parseTime(inp.value, st.maxTime);
-  if(v === null){ toast('Temps invalide.'); inp.value = ''; return; }
-  inp.value = v === '' ? '' : v.replace('.', ',');
-  commit(pid, 't', v);
-  const hi = card.querySelector('input[data-f="h"]'); if(hi.value === '' && v !== '') hi.value = entry(st.id, pid).h;
-  refreshCard(card, st, pid);
-});
-$('shooters').addEventListener('focusin', ev=>{ if(ev.target.matches('input')) setTimeout(()=> ev.target.select && ev.target.select(), 0); });
-
 $('stage-select').addEventListener('change', e=>{ S.stageId = e.target.value || null; S.group = null; save(); render(); window.scrollTo(0, 0); });
 $('group-chips').addEventListener('click', e=>{
   const c = e.target.closest('.chip'); if(!c) return;
   S.group = c.dataset.g; save(); renderStage(); window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+/* ---------- Écran d'un tireur : saisie des tirs, validation, reshoot ---------- */
+let cur = null;   // {pid, sid, max, chrono, maxTime, reshoot, sh, c, t, view}
+
+function openShooter(pid){
+  const st = stage(); if(!st) return;
+  const p = S.setup.pa.find(x=>x.id === pid); if(!p) return;
+  const e = entry(st.id, pid);
+  cur = { pid, sid: st.id, p, st, max: st.max };
+  if(isEntered(e) && !(e.d && e.d.r)){
+    cur.view = true;                               // score validé : consultation (reshoot possible une fois)
+  } else {
+    const d = e && e.d;
+    cur.view = false;
+    cur.reshoot = !!(d && d.r);
+    cur.sh = d ? d.sh : '';
+    cur.c = d ? d.c : (e && e.c ? parseInt(e.c, 10) || 0 : 0);
+    cur.t = d ? d.t : '';
+  }
+  $('ov-shoot').classList.remove('hidden');
+  document.body.classList.add('locked');
+  renderShooter();
+}
+function closeShooter(){
+  cur = null;
+  $('ov-shoot').classList.add('hidden');
+  document.body.classList.remove('locked');
+  renderStage(); renderPending();
+}
+// Le tir en cours est gardé sur le téléphone (retour arrière, rechargement) jusqu'à sa validation.
+function saveDraft(){
+  const e = ensureEntry(cur.sid, cur.pid);
+  e.d = { sh: cur.sh, c: cur.c, t: cur.t, r: cur.reshoot ? 1 : 0 };
+  save();
+}
+
+function renderShooter(){
+  const { st, p } = cur;
+  const e = entry(cur.sid, cur.pid);
+  $('sh-stage').textContent = st.name;
+  $('sh-name').textContent = p.pseudo;
+  $('sh-cat').innerHTML = catPill(p.cat);
+  const rsTag = cur.view ? (e && e.rs ? 'RESHOOT EFFECTUÉ' : '') : (cur.reshoot ? 'RESHOOT' : '');
+  $('sh-rs-tag').textContent = rsTag;
+  $('sh-rs-tag').classList.toggle('hidden', !rsTag);
+  $('sh-play').classList.toggle('hidden', cur.view);
+  $('sh-view').classList.toggle('hidden', !cur.view);
+  const sh = cur.view ? e.sh : cur.sh;
+  $('sh-dots').innerHTML = dotsHtml(sh, cur.max);
+  if(!cur.view){
+    const next = $('sh-dots').children[sh.length];
+    if(next) next.classList.add('next');
+  }
+  const hits = countH(sh), misses = sh.length - hits, rest = cur.max - sh.length;
+  $('sh-count').innerHTML = `<span class="c-h">${hits} hit${hits > 1 ? 's' : ''}</span> · <span class="c-m">${misses} miss</span> · <span>${rest} restant${rest > 1 ? 's' : ''}</span>`;
+  if(cur.view){
+    $('sh-summary').innerHTML = `
+      <div><span>Score net</span><b class="acc">${netScore(e.h, e.c)}<small> / ${cur.max}</small></b></div>
+      ${st.chrono ? `<div><span>Temps</span><b>${e.t === '' ? 'max' : fmtNum(e.t) + ' s'}</b></div>` : ''}
+      <div><span>Cartons</span><b>${parseInt(e.c, 10) || 0}</b></div>`;
+    $('sh-reshoot').disabled = !!e.rs;
+    $('sh-reshoot').classList.toggle('hidden', !!e.rs);
+    $('sh-reshoot-note').textContent = e.rs ? 'Le reshoot a déjà été utilisé : ce score est définitif. Seul le PC peut encore le corriger.'
+      : 'Score validé et figé. Il ne peut être modifié qu’une seule fois, par un reshoot.';
+  } else {
+    $('sh-hit').disabled = $('sh-miss').disabled = rest === 0;
+    $('sh-undo').disabled = sh.length === 0;
+    $('sh-time-wrap').classList.toggle('hidden', !st.chrono);
+    $('sh-time-label').textContent = 'Temps (s)';
+    if(document.activeElement !== $('sh-time')) $('sh-time').value = cur.t === '' ? '' : String(cur.t).replace('.', ',');
+    $('sh-time').placeholder = st.maxTime != null ? `max ${fmtNum(st.maxTime)}` : '';
+    $('sh-cards').textContent = cur.c;
+    $('sh-net').textContent = netScore(hits, cur.c);
+    $('sh-validate-sub').textContent = rest ? `${rest} tir${rest > 1 ? 's' : ''} non effectué${rest > 1 ? 's' : ''} : compté${rest > 1 ? 's' : ''} 0` : '';
+  }
+  fitDots();
+}
+
+// Taille des cercles : la plus grande qui tient dans la zone disponible (écran sans défilement).
+function fitDots(){
+  const box = $('sh-dots'); if(!cur) return;
+  const n = cur.max, gap = 8;
+  const W = box.clientWidth, H = box.clientHeight;
+  if(!W || !H) return;
+  let size = 56;
+  for(; size > 12; size--){
+    const cols = Math.max(1, Math.floor((W + gap) / (size + gap)));
+    if(Math.ceil(n / cols) * (size + gap) - gap <= H) break;
+  }
+  box.style.setProperty('--dot', size + 'px');
+}
+window.addEventListener('resize', ()=> cur && fitDots());
+
+function shot(kind){
+  if(!cur || cur.view || cur.sh.length >= cur.max) return;
+  cur.sh += kind;
+  if(navigator.vibrate) navigator.vibrate(kind === 'H' ? 15 : [10, 40, 10]);
+  saveDraft(); renderShooter();
+}
+$('sh-hit').addEventListener('click', ()=> shot('H'));
+$('sh-miss').addEventListener('click', ()=> shot('M'));
+$('sh-undo').addEventListener('click', ()=>{
+  if(!cur || !cur.sh.length) return;
+  cur.sh = cur.sh.slice(0, -1); saveDraft(); renderShooter();
+});
+$('sh-c-minus').addEventListener('click', ()=>{ if(cur.c > 0){ cur.c--; saveDraft(); renderShooter(); } });
+$('sh-c-plus').addEventListener('click', ()=>{ if(cur.c < 20){ cur.c++; saveDraft(); renderShooter(); } });
+$('sh-time').addEventListener('change', ()=>{
+  const v = parseTime($('sh-time').value, cur.st.maxTime);
+  if(v === null){ toast('Temps invalide.'); $('sh-time').value = ''; cur.t = ''; }
+  else cur.t = v;
+  saveDraft(); renderShooter();
+});
+$('sh-back').addEventListener('click', ()=>{
+  if(cur && !cur.view){
+    $('sh-time').blur();
+    // Reshoot ouvert par erreur et aucun tir saisi : on l'abandonne, l'ancien score reste valable.
+    if(cur.reshoot && !cur.sh.length){ const e = entry(cur.sid, cur.pid); if(e){ e.d = null; save(); } }
+  }
+  closeShooter();
+});
+$('sh-view-back').addEventListener('click', closeShooter);
+$('sh-validate').addEventListener('click', ()=>{
+  if(!cur || cur.view) return;
+  const v = parseTime($('sh-time').value, cur.st.maxTime);
+  if(v === null){ toast('Temps invalide.'); return; }
+  const e = ensureEntry(cur.sid, cur.pid);
+  e.sh = cur.sh; e.h = String(countH(cur.sh)); e.c = String(cur.c); e.t = cur.st.chrono ? v : '';
+  e.v = true; if(cur.reshoot) e.rs = 1;
+  e.d = null; e.u = Date.now();
+  save();
+  const name = cur.p.pseudo, net = netScore(e.h, e.c), was = cur.reshoot;
+  closeShooter();
+  toast(`${was ? 'Reshoot validé' : 'Score validé'} : ${name} — ${net} pt(s).`);
+});
+$('sh-reshoot').addEventListener('click', ()=>{
+  const e = entry(cur.sid, cur.pid);
+  if(!e || e.rs) return;
+  if(!confirm(`Valider un reshoot pour ${cur.p.pseudo} sur « ${cur.st.name} » ?\n\nLe score actuel (${netScore(e.h, e.c)} pt) sera remplacé par le nouveau. Un seul reshoot est autorisé par stage.`)) return;
+  cur.view = false; cur.reshoot = true; cur.sh = ''; cur.c = parseInt(e.c, 10) || 0; cur.t = '';
+  saveDraft(); renderShooter();
 });
 
 /* ---------- Scanner la configuration ---------- */
@@ -714,7 +905,7 @@ function buildSendPayload(all){
   Object.entries(S.entries).forEach(([sid, bs])=>{
     Object.entries(bs || {}).forEach(([pid, e])=>{
       if(!isEntered(e) || (!all && !isPending(e))) return;
-      (s[sid] = s[sid] || []).push([pid, parseInt(e.h, 10) || 0, parseInt(e.c, 10) || 0, e.t === '' ? '' : Number(e.t), e.u]);
+      (s[sid] = s[sid] || []).push([pid, parseInt(e.h, 10) || 0, parseInt(e.c, 10) || 0, e.t === '' ? '' : Number(e.t), e.u, e.sh || '', e.rs ? 1 : 0]);
       snap.push([sid, pid, e.u]);
     });
   });
