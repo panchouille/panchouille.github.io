@@ -164,7 +164,22 @@
   .sh-extra{display:flex;gap:10px;align-items:flex-end;}
   .sh-extra > div{flex:1;min-width:0;}
   .sh-extra label{margin-bottom:3px;}
-  #sh-time{text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;padding:8px 4px;height:42px;}
+  .time-btn{width:100%;height:42px;background:var(--panel-alt);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:600;}
+  .time-btn.empty{color:var(--text-dim);font-weight:400;font-size:15px;}
+  .sh-pad{display:flex;flex-direction:column;gap:8px;flex:0 0 auto;}
+  .sh-pad.hidden{display:none;}
+  .pad-display{display:flex;align-items:baseline;gap:10px;background:var(--panel);border:1px solid var(--accent-dim);border-radius:8px;padding:8px 12px;}
+  .pad-label{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);}
+  .pad-display b{flex:1;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:28px;min-height:34px;}
+  .pad-max{font-size:12px;color:var(--text-dim);}
+  .pad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+  .pad-grid button{height:clamp(42px,7.5vh,58px);background:var(--panel-alt);border:1px solid var(--border);border-radius:8px;color:var(--text);
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;}
+  .pad-grid button:active{background:var(--accent-dim);}
+  .pad-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .pad-actions .btn + .btn{margin-top:0;}
+  .pad-actions .btn{padding:12px 8px;font-size:15px;}
   .stepper.sm button{width:38px;font-size:20px;height:42px;}
   .stepper .val{flex:1;display:flex;align-items:center;justify-content:center;background:var(--panel-alt);border:1px solid var(--border);border-left:none;border-right:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:600;height:42px;}
   .sh-extra .net b{font-size:26px;line-height:42px;}
@@ -247,11 +262,25 @@
       <button class="undo" id="sh-undo">↶ Annuler le dernier tir</button>
     </div>
     <div class="sh-extra">
-      <div id="sh-time-wrap"><label for="sh-time" id="sh-time-label">Temps (s)</label><input id="sh-time" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div id="sh-time-wrap"><label id="sh-time-label">Temps (s)</label><button id="sh-time" class="time-btn" type="button"></button></div>
       <div><label>Cartons</label><div class="stepper sm"><button id="sh-c-minus" aria-label="Moins un carton">−</button><span class="val" id="sh-cards">0</span><button id="sh-c-plus" aria-label="Plus un carton">+</button></div></div>
       <div class="net"><span>Score net</span><b id="sh-net">0</b></div>
     </div>
     <button class="btn btn-primary validate" id="sh-validate">Validation du score<small id="sh-validate-sub"></small></button>
+  </div>
+  <!-- Pavé numérique du temps (remplace le clavier du téléphone, source de bugs d'affichage sur iPhone) -->
+  <div class="sh-pad hidden" id="sh-pad">
+    <div class="pad-display"><span class="pad-label">Temps (s)</span><b id="pad-value"></b><span class="pad-max" id="pad-max"></span></div>
+    <div class="pad-grid">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k=",">,</button><button data-k="0">0</button><button data-k="back" aria-label="Effacer un chiffre">⌫</button>
+    </div>
+    <div class="pad-actions">
+      <button class="btn" id="pad-clear">Vider (= temps max)</button>
+      <button class="btn btn-primary" id="pad-ok">OK</button>
+    </div>
   </div>
   <div class="sh-view hidden" id="sh-view">
     <div class="sh-summary" id="sh-summary"></div>
@@ -721,7 +750,8 @@ function renderShooter(){
   const rsTag = cur.view ? (e && e.rs ? 'RESHOOT EFFECTUÉ' : '') : (cur.reshoot ? 'RESHOOT' : '');
   $('sh-rs-tag').textContent = rsTag;
   $('sh-rs-tag').classList.toggle('hidden', !rsTag);
-  $('sh-play').classList.toggle('hidden', cur.view);
+  $('sh-play').classList.toggle('hidden', cur.view || !!cur.pad);
+  $('sh-pad').classList.toggle('hidden', cur.view || !cur.pad);
   $('sh-view').classList.toggle('hidden', !cur.view);
   const sh = cur.view ? e.sh : cur.sh;
   $('sh-dots').innerHTML = dotsHtml(sh, cur.max);
@@ -745,8 +775,8 @@ function renderShooter(){
     $('sh-undo').disabled = sh.length === 0;
     $('sh-time-wrap').classList.toggle('hidden', !st.chrono);
     $('sh-time-label').textContent = 'Temps (s)';
-    if(document.activeElement !== $('sh-time')) $('sh-time').value = cur.t === '' ? '' : String(cur.t).replace('.', ',');
-    $('sh-time').placeholder = st.maxTime != null ? `max ${fmtNum(st.maxTime)}` : '';
+    $('sh-time').textContent = cur.t === '' ? (st.maxTime != null ? `max ${fmtNum(st.maxTime)}` : 'Saisir') : String(cur.t).replace('.', ',') + ' s';
+    $('sh-time').classList.toggle('empty', cur.t === '');
     $('sh-cards').textContent = cur.c;
     $('sh-net').textContent = netScore(hits, cur.c);
     $('sh-validate-sub').textContent = rest ? `${rest} tir${rest > 1 ? 's' : ''} non effectué${rest > 1 ? 's' : ''} : compté${rest > 1 ? 's' : ''} 0` : '';
@@ -783,15 +813,40 @@ $('sh-undo').addEventListener('click', ()=>{
 });
 $('sh-c-minus').addEventListener('click', ()=>{ if(cur.c > 0){ cur.c--; saveDraft(); renderShooter(); } });
 $('sh-c-plus').addEventListener('click', ()=>{ if(cur.c < 20){ cur.c++; saveDraft(); renderShooter(); } });
-$('sh-time').addEventListener('change', ()=>{
-  const v = parseTime($('sh-time').value, cur.st.maxTime);
-  if(v === null){ toast('Temps invalide.'); $('sh-time').value = ''; cur.t = ''; }
-  else cur.t = v;
+// Temps : pavé numérique intégré à l'écran (pas de clavier du téléphone).
+function renderPad(){
+  $('pad-value').textContent = cur.pad.v === '' ? '—' : cur.pad.v;
+  $('pad-max').textContent = cur.st.maxTime != null ? `max ${fmtNum(cur.st.maxTime)}` : '';
+}
+$('sh-time').addEventListener('click', ()=>{
+  if(!cur || cur.view) return;
+  cur.pad = { v: cur.t === '' ? '' : String(cur.t).replace('.', ',') };
+  renderShooter(); renderPad();
+});
+$('sh-pad').querySelector('.pad-grid').addEventListener('click', e=>{
+  const k = e.target.closest('button[data-k]'); if(!k || !cur || !cur.pad) return;
+  let v = cur.pad.v;
+  const key = k.dataset.k;
+  if(key === 'back') v = v.slice(0, -1);
+  else if(key === ','){ if(!v.includes(',')) v = (v === '' ? '0' : v) + ','; }
+  else {
+    const dec = v.includes(',') ? v.split(',')[1].length : -1;
+    if(dec >= 2 || (dec === -1 && v.replace(/^0+/, '').length >= 4)) return;   // 4 chiffres et 2 décimales maximum
+    v = (v === '0' ? '' : v) + key;
+  }
+  cur.pad.v = v; renderPad();
+});
+$('pad-clear').addEventListener('click', ()=>{ if(cur && cur.pad){ cur.pad.v = ''; renderPad(); } });
+$('pad-ok').addEventListener('click', ()=>{
+  if(!cur || !cur.pad) return;
+  const v = parseTime(cur.pad.v, cur.st.maxTime);
+  if(v === null){ toast('Temps invalide.'); return; }
+  cur.t = v; cur.pad = null;
   saveDraft(); renderShooter();
 });
 $('sh-back').addEventListener('click', ()=>{
   if(cur && !cur.view){
-    $('sh-time').blur();
+    if(cur.pad){ cur.pad = null; renderShooter(); return; }   // « Retour » ferme d'abord le pavé numérique
     // Reshoot ouvert par erreur et aucun tir saisi : on l'abandonne, l'ancien score reste valable.
     if(cur.reshoot && !cur.sh.length){ const e = entry(cur.sid, cur.pid); if(e){ e.d = null; save(); } }
   }
@@ -800,8 +855,7 @@ $('sh-back').addEventListener('click', ()=>{
 $('sh-view-back').addEventListener('click', closeShooter);
 $('sh-validate').addEventListener('click', ()=>{
   if(!cur || cur.view) return;
-  const v = parseTime($('sh-time').value, cur.st.maxTime);
-  if(v === null){ toast('Temps invalide.'); return; }
+  const v = cur.t;
   const e = ensureEntry(cur.sid, cur.pid);
   e.sh = cur.sh; e.h = String(countH(cur.sh)); e.c = String(cur.c); e.t = cur.st.chrono ? v : '';
   e.v = true; if(cur.reshoot) e.rs = 1;
@@ -992,6 +1046,11 @@ $('btn-m-clear').addEventListener('click', ()=>{
   save();
   closeMenu();
   toast('Données effacées.');
+});
+
+/* ---------- Clavier iPhone : remet la page en place quand il se ferme ---------- */
+document.addEventListener('focusout', e=>{
+  if(e.target && e.target.matches && e.target.matches('input')) setTimeout(()=>{ if(!document.activeElement || !document.activeElement.matches('input')) window.scrollTo(0, window.scrollY > 0 && document.body.classList.contains('locked') ? 0 : window.scrollY); }, 60);
 });
 
 /* ---------- Démarrage ---------- */

@@ -1,7 +1,7 @@
 /* Sniperland Ting — Arbitre : mise en cache pour un fonctionnement sans réseau.
    Stratégie : réponse immédiate depuis le cache, mise à jour en arrière-plan quand le réseau est là.
    Pour forcer la mise à jour de tous les téléphones, changez le numéro de CACHE. */
-const CACHE = 'ting-arbitre-v2';
+const CACHE = 'ting-arbitre-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e=>{
